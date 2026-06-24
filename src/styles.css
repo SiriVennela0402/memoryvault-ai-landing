@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  background: #060711;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: #060711;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  color: #060711;
+  background: #79f2ff;
+}
+
+.animated-bg {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(121, 242, 255, 0.12), transparent 24rem),
+    radial-gradient(circle at 85% 10%, rgba(155, 124, 255, 0.16), transparent 24rem),
+    radial-gradient(circle at 60% 80%, rgba(255, 119, 200, 0.1), transparent 24rem),
+    linear-gradient(180deg, #060711 0%, #090b18 48%, #060711 100%);
+  animation: drift 16s ease-in-out infinite alternate;
+}
+
+.glass-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 1.5rem;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.045));
+  backdrop-filter: blur(22px);
+}
+
+.glass-card::before {
+  position: absolute;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+  background: radial-gradient(circle at 25% 0%, rgba(121, 242, 255, 0.16), transparent 34%);
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+.glass-card:hover::before {
+  opacity: 1;
+}
+
+.memory-chip {
+  min-width: 92px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  padding: 9px 12px;
+  background: rgba(9, 13, 30, 0.72);
+  box-shadow: 0 0 24px rgba(121, 242, 255, 0.14);
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+  backdrop-filter: blur(18px);
+}
+
+.dashboard-shell {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 2rem;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.035)),
+    #080b17;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.35), 0 0 80px rgba(155, 124, 255, 0.12);
+  backdrop-filter: blur(24px);
+}
+
+@keyframes drift {
+  from {
+    filter: hue-rotate(0deg);
+    transform: scale(1);
+  }
+  to {
+    filter: hue-rotate(10deg);
+    transform: scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
